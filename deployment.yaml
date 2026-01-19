@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fastapi-parallel
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: fastapi-parallel
+  template:
+    metadata:
+      labels:
+        app: fastapi-parallel
+    spec:
+      containers:
+      - name: api
+        image: fastapi-parallel
+        ports:
+        - containerPort: 8000
